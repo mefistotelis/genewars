@@ -36,5 +36,5 @@ tokenises code, opens an executable or builds an index.
 Update 2026-12-21 (`REVIEW_REQUIRED`): the points above describe the split/merge mode (`--source split-merge`),
 which is unchanged. A second mode, `--source gx`, looks up the stored GX neighbour lists for any address inside a
 stored unit in all seven builds, by id, or by object and offset. See the "What `atlas similar` can and cannot do"
-section in the [Atlas README](../../README.md) and the [audit](../../../../docs/re/research/christmas/similar-gx-audit.md).
+section in the [Atlas README](../../README.md).
 It is still a lookup of stored candidates, not a search that scores new code.

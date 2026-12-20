@@ -31,7 +31,7 @@ Replace the query with any exact spelling or address. Keep original case. Quote 
 
 ## What `atlas similar` can and cannot do
 
-Status `REVIEW_REQUIRED` (2026-12-21, branch `christmas/similar-gx`). Release clearance of the data is the operator's decision and has not been given. See the [publication-risk audit](../../docs/re/research/christmas/similar-gx-audit.md).
+Status `REVIEW_REQUIRED` (2026-12-21). Release clearance of the data is the operator's decision and has not been given. The licence and derived-data audit is not complete.
 
 It is a lookup in stored results, not a search. It never rescores, embeds, tokenises code or opens an executable. Every hit is a **candidate (LEAD, authority NONE, not an identity)**. No name is carried across and nothing here is a match.
 
