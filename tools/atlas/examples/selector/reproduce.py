@@ -604,6 +604,27 @@ def report(rep):
     return "\n".join(L)
 
 
+def prepare_out(path):
+    """Check --out before any work: outside the checkout, a folder, creatable and writable."""
+    try:
+        out_root = Path(path).resolve()
+    except OSError as exc:
+        raise Refused(f"--out {path} is not a usable path: {exc.strerror or exc}") from None
+    need(not out_root.is_relative_to(CHECKOUT),
+         f"--out must be outside the checkout {CHECKOUT} (it holds generated original code)")
+    need(not out_root.exists() or out_root.is_dir(),
+         f"--out {out_root} exists and is not a folder; choose a folder path")
+    try:
+        out_root.mkdir(parents=True, exist_ok=True)
+        probe = out_root / ".write_probe"
+        probe.write_bytes(b"")
+        probe.unlink()
+    except OSError as exc:
+        raise Refused(f"cannot create or write --out {out_root}: {exc.strerror or exc}. "
+                      "Choose a writable folder outside the checkout.") from None
+    return out_root
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--exe", type=Path, required=True, help="the v1.1 patched executable")
@@ -614,11 +635,12 @@ def main():
                     help="output folder outside this checkout (holds generated original code)")
     ap.add_argument("--runs", type=int, default=2, help="fresh rebuilds to compare")
     args = ap.parse_args()
-    out_root = args.out.resolve()
-    need(not out_root.is_relative_to(CHECKOUT),
-         f"--out must be outside the checkout {CHECKOUT} (it holds generated original code)")
     try:
-        data = args.exe.read_bytes()
+        out_root = prepare_out(args.out)
+        try:
+            data = args.exe.read_bytes()
+        except OSError as exc:
+            raise Refused(f"cannot read --exe {args.exe}: {exc.strerror or exc}") from None
         need(sha256_bytes(data) == args.expect_sha256,
              f"--exe SHA-256 {sha256_bytes(data)} does not match {args.expect_sha256}")
         tools = Tools(args.toolchain)
@@ -640,6 +662,9 @@ def main():
         return 0 if ok else 1
     except Refused as e:
         print(f"REFUSED: {e}")
+        return 2
+    except OSError as exc:
+        print(f"REFUSED: cannot write under --out {args.out}: {exc.strerror or exc} ({exc.filename})")
         return 2
 
 THUNKS_S = """

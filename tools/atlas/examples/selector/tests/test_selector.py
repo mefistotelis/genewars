@@ -91,6 +91,35 @@ class RegenerateFromExe(unittest.TestCase):
             rp.parse_le(b"MZ" + bytes(100))
 
 
+class OutputFolder(unittest.TestCase):
+    """--out problems must end as a clean Refused, never a traceback."""
+
+    def test_out_inside_checkout_is_refused(self):
+        with self.assertRaisesRegex(rp.Refused, "outside the checkout"):
+            rp.prepare_out(EXAMPLE / "out")
+
+    def test_out_that_is_a_file_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "a_file"
+            f.write_bytes(b"")
+            with self.assertRaisesRegex(rp.Refused, "not a folder"):
+                rp.prepare_out(f)
+            with self.assertRaisesRegex(rp.Refused, "cannot create or write"):
+                rp.prepare_out(f / "below")
+
+    @unittest.skipUnless(os.name == "nt", "Windows filename rules")
+    def test_out_with_an_invalid_name_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(rp.Refused):
+                rp.prepare_out(Path(d) / "bad<name")
+
+    def test_good_out_is_created(self):
+        with tempfile.TemporaryDirectory() as d:
+            got = rp.prepare_out(Path(d) / "new" / "selector")
+            self.assertTrue(got.is_dir())
+            self.assertEqual(list(got.iterdir()), [])
+
+
 @unittest.skipUnless(HAVE_EXE and HAVE_TOOLS, "pinned GW.EXE or 32-bit toolchain not present")
 class BuildAndReplay(unittest.TestCase):
     @classmethod
