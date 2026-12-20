@@ -30,6 +30,16 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(run.stdout, "")
         self.assertNotIn("Traceback", run.stderr)
 
+    def test_missing_executable(self):
+        with TemporaryDirectory(dir=".") as folder:
+            output = Path(folder) / "result"
+            absent = Path(folder) / "absent.exe"
+            run = cli("build", "--beta", absent, "--v11", absent, "--out", output)
+            self.assertEqual(run.returncode, 2)
+            self.assertEqual(run.stdout, "")
+            self.assertNotIn("Traceback", run.stderr)
+            self.assertFalse(output.exists())
+
     def test_no_output_after_failure(self):
         with TemporaryDirectory(dir=".") as folder:
             source = Path(folder) / "wrong"

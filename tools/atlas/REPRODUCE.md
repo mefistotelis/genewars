@@ -2,6 +2,18 @@
 
 Run in `tools/atlas/` with a Python 3.13 interpreter. The package uses the standard library. Supply files you already have. Nothing is fetched. The two executable SHA-256 values are checked before parsing. The optional MAP is an input to investigate. Atlas records its hash and never certifies its origin.
 
+## Inputs
+
+All three files are in [genewars-re-helpers](https://github.com/mefistotelis/genewars-re-helpers) at commit `a85d5c517b524aa4906a720330ed1435bf8b65cf`. Atlas checks the two executable hashes. It records the MAP hash but does not require it. Any MAP can be investigated. The expected results below are for this exact MAP.
+
+| Path in that commit | Git blob | SHA-256 |
+|---|---|---|
+| `bin/gw-genewars-beta2-jul_1996.exe` | `cfd6656daf6db4ad15db73ad5ffde99d3a205f40` | `824bcf84a6bff6f3b98ec8eb94e376b37ee55eb0a2fa1dbbb3d4a3b6f3249d1e` |
+| `bin/gw-genewars-1_1-nov_1996.exe` | `d12d2894ba58072a1ed3fcc37630a3a5279ec8de` | `2a0a51a5a8170cb7555cc0a745c08ed371c1500503d5cec08d77190d39822a3f` |
+| `symbols/gw-genewars-1_1-nov_1996.map` (82,949 bytes, LF line endings) | `ea52cdc77d7b7d2b757f022eb90eace496790bff` | `cef26954169367e40a76d02d5589fdff4ff8a19327fbccaeb89321fcb3f6f22a` |
+
+A Windows checkout with `core.autocrlf=true` writes the MAP with CRLF line endings. That copy has a different SHA-256 but the same Git blob. Check the MAP with `git rev-parse HEAD:symbols/gw-genewars-1_1-nov_1996.map` or fetch it with `git show` to keep the LF bytes. Atlas reads both forms the same way. Only the recorded `inputs.map` hash differs.
+
 ## Build a private index
 
 Replace the three example paths. Leave out `--map` and its argument for an executable-only run.
@@ -18,6 +30,8 @@ The two pinned files should produce these observations. Relocation counts includ
 |---|---:|---:|
 | `gw.j` | 4,406 including unsupported kinds | 25,830 |
 | `gw.v11` | No embedded names read | 25,204 |
+
+With the MAP above, the v1.1 build reports 2,257 rows, `logical_sha256` `e46abce0fdb37d9f542cd3e63b7ceb4d34bdcee488cc3eba0fbfd430666d1077` and three `map_issues`. Lines 1080–1082 give segment 2 with small offsets that the reader rejects as pre-based addresses. This shows a convention difference to test. It does not show an error in the MAP.
 
 Build a second index with identical inputs. Compare `logical_sha256` for the decoded image rows and check the reported file hashes separately. The logical digest omits paths and malformed MAP lines. Review `map_issues` as well.
 
