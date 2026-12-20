@@ -38,6 +38,8 @@ class CommandTests(unittest.TestCase):
             self.assertEqual(run.returncode, 2)
             self.assertEqual(run.stdout, "")
             self.assertNotIn("Traceback", run.stderr)
+            self.assertIn("input not found: absent.exe", run.stderr)
+            self.assertNotIn(str(Path(folder).resolve()), run.stderr)
             self.assertFalse(output.exists())
 
     def test_no_output_after_failure(self):

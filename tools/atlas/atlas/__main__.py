@@ -2,6 +2,7 @@
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from .addresses import locate, require
 from .builds import report
@@ -114,6 +115,10 @@ def main():
     args = parser().parse_args()
     try:
         result = run(args)
+    except FileNotFoundError as exc:
+        name = Path(exc.filename).name if exc.filename else "?"
+        print(f"atlas: input not found: {name}", file=sys.stderr)
+        return 2
     except (OSError, ValueError, KeyError, TypeError) as exc:
         print(f"atlas: {exc}", file=sys.stderr)
         return 2
