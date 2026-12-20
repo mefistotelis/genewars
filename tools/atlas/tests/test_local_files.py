@@ -29,7 +29,10 @@ class LocalFiles(unittest.TestCase):
             args = ["build", "--beta", os.environ["ATLAS_BETA"],
                     "--v11", os.environ["ATLAS_V11"]]
             first = self.run_cli(*args, "--map", fixture, "--out", index)
-            second = self.run_cli(*args, "--map", fixture, "--out", root / "again")
+            with TemporaryDirectory(dir=".") as other:
+                copied = Path(other) / "another.map"
+                copied.write_bytes(fixture.read_bytes())
+                second = self.run_cli(*args, "--map", copied, "--out", Path(other) / "again")
             self.assertEqual(first, second)
             self.assertEqual(first["builds"]["gw.j"]["rows"], 4406)
             self.assertEqual(first["builds"]["gw.v11"]["rows"], 1)

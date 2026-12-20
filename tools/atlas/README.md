@@ -11,7 +11,7 @@ python -B -m atlas demo
 python -B -m unittest discover -s tests
 ```
 
-The demo invents two labels for the same address. Both survive. A third location exists in memory with no file byte. The last row claims the right number in the wrong object. Look for `expected_rejection` at line 5. The tests skip two real-file cases until you supply the executables.
+The demo invents two labels for the same address. Both survive. A second build puts the same spelling at a different address. A memory-only location has no file byte. The last row of the first table claims the right number in the wrong object. Look for `expected_rejection` at line 5. The tests skip two real-file cases until you supply the executables.
 
 ## Try a question of your own
 

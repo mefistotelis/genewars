@@ -19,6 +19,10 @@ class CommandTests(unittest.TestCase):
         result = json.loads(run.stdout)
         self.assertEqual(result["expected_rejection"][0]["line"], 5)
         self.assertTrue(result["same_address"]["multiple_names"])
+        self.assertEqual(result["other_build_at_same_number"][0]["name"], "Different")
+        comparison = result["same_spelling"]["observations"]
+        self.assertTrue(comparison["sample"]["multiple"])
+        self.assertEqual(comparison["other"]["matches"][0]["va"], 0x1008)
 
     def test_missing_inputs(self):
         run = cli("find", "--index", "no-such-file.json", "--name", "Foo")

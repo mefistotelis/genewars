@@ -21,12 +21,21 @@ def demo():
  0002:00001004 WrongObject
 """, objects)
     image = dict(objects=objects, names=rows, fixups=[])
-    first = at({"images": {"sample": image}}, "sample", va=0x1004)
+    alternate, other_issues = read_map(b"""Address Publics by Value
+ 0001:00001004 Different
+ 0001:00001008 Origin
+""", objects)
+    index = {"images": {"sample": image, "other": dict(image, names=alternate)}, "files": {}}
+    first = at(index, "sample", va=0x1004)
+    other = at(index, "other", va=0x1004)
+    comparison = find(index, "Origin")
     tail = locate(objects, va=0x1060)
     require(first["multiple_names"] and first["address"]["file"] == 516
+            and not other_issues and [r["name"] for r in other["names"]] == ["Different"]
             and tail["file"] is None and [r["line"] for r in issues] == [5],
             "synthetic checks failed")
     return {"source": "synthetic, no game data", "same_address": first,
+            "other_build_at_same_number": other["names"], "same_spelling": comparison,
             "memory_only": tail, "expected_rejection": issues}
 
 
