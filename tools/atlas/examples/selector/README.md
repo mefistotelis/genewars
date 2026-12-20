@@ -44,3 +44,5 @@ Set `GW_SELECTOR_EXE` to the pinned executable. Tests that need it, or the toolc
 - Both arms share the four original routines the selector reaches after a choice is made (`0x76A50`, `0x682E0`, `0x368B0`, `0x36560`), plus the starting data. A mistake in them cannot show up as a difference.
 - Which code runs in each arm is read from the linked program's call instructions. It is not observed while running.
 - The 29 classes are synthetic. The harness reads no save data.
+
+**Attribution.** AI coding assistants (Anthropic Claude through Claude Code, and OpenAI Codex) drafted this example and its tests under the contributor's direction. The contributor reproduced the results above and reviewed the code. Commits carry no AI co-author trailers. This note is the attribution instead.
