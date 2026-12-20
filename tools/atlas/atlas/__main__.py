@@ -4,6 +4,7 @@ import json
 import sys
 
 from .addresses import locate, require
+from .builds import report
 from .index import create, load, save, summary
 from .inputs import PINS
 from .map_reader import audit_map, read_map
@@ -47,6 +48,8 @@ def parser():
     root = argparse.ArgumentParser(prog="atlas", description=__doc__)
     commands = root.add_subparsers(dest="action", required=True)
     commands.add_parser("demo", help="try a synthetic address, ambiguity and refusal")
+    builds = commands.add_parser("builds", help="report loader coverage for the seven pinned builds")
+    builds.add_argument("--bin", required=True, help="folder holding the helpers bin/ files")
     build = commands.add_parser("build", help="create a new private index")
     build.add_argument("--beta", required=True)
     build.add_argument("--v11", required=True)
@@ -73,6 +76,8 @@ def parser():
 def run(args):
     if args.action == "demo":
         return demo()
+    if args.action == "builds":
+        return report(args.bin)
     if args.action == "build":
         index = create(args.beta, args.v11, args.map)
         save(index, args.out)
