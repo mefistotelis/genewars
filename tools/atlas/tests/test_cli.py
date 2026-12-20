@@ -1,0 +1,37 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+
+def cli(*args):
+    return subprocess.run([sys.executable, "-B", "-m", "atlas", *args],
+                          capture_output=True, text=True)
+
+
+class CommandTests(unittest.TestCase):
+    def test_no_inputs_needed(self):
+        self.assertEqual(cli("--help").returncode, 0)
+        run = cli("demo")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        result = json.loads(run.stdout)
+        self.assertEqual(result["expected_rejection"][0]["line"], 5)
+        self.assertTrue(result["same_address"]["multiple_names"])
+
+    def test_missing_inputs(self):
+        run = cli("find", "--index", "no-such-file.json", "--name", "Foo")
+        self.assertEqual(run.returncode, 2)
+        self.assertEqual(run.stdout, "")
+        self.assertNotIn("Traceback", run.stderr)
+
+    def test_no_output_after_failure(self):
+        with TemporaryDirectory(dir=".") as folder:
+            source = Path(folder) / "wrong"
+            output = Path(folder) / "result"
+            source.write_text("synthetic")
+            run = cli("build", "--beta", source, "--v11", source, "--out", output)
+            self.assertEqual(run.returncode, 2)
+            self.assertIn("mismatch", run.stderr)
+            self.assertFalse(output.exists())
