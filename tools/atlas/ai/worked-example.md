@@ -1,5 +1,7 @@
 # When a plausible sprite name lost its support
 
+<!-- status: withdrawn -->
+
 A [closed proposal](https://github.com/mefistotelis/genewars-re-helpers/pull/2) placed `LbSpriteDraw_` at v1.1 address `0xD582C`. It cited a plausible extent, nearby code and matching bytes. A later review found that the anchor used to predict the address lacked an independent naming source. We withdrew the placement.
 
 [The helpers MAP](https://github.com/mefistotelis/genewars-re-helpers/blob/a85d5c517b524aa4906a720330ed1435bf8b65cf/symbols/gw-genewars-1_1-nov_1996.map#L383) subsequently used `0xA3C00`. These are competing historical claims. A lost justification for one address cannot establish the other.

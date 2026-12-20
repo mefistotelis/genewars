@@ -7,6 +7,7 @@ from .addresses import locate, require
 from .builds import report
 from .index import create, load, save, summary
 from .inputs import PINS
+from . import notes
 from .map_reader import audit_map, read_map
 from .query import at, find
 
@@ -50,6 +51,9 @@ def parser():
     commands.add_parser("demo", help="try a synthetic address, ambiguity and refusal")
     builds = commands.add_parser("builds", help="report loader coverage for the seven pinned builds")
     builds.add_argument("--bin", required=True, help="folder holding the helpers bin/ files")
+    notes_cmd = commands.add_parser("notes", help="lexical search over the public notes (no index needed)")
+    notes_cmd.add_argument("--query", required=True)
+    notes_cmd.add_argument("--limit", type=int, default=5)
     build = commands.add_parser("build", help="create a new private index")
     build.add_argument("--beta", required=True)
     build.add_argument("--v11", required=True)
@@ -78,6 +82,8 @@ def run(args):
         return demo()
     if args.action == "builds":
         return report(args.bin)
+    if args.action == "notes":
+        return notes.search(notes.build(), args.query, args.limit)
     if args.action == "build":
         index = create(args.beta, args.v11, args.map)
         save(index, args.out)
