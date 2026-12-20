@@ -6,7 +6,7 @@ This reader targets two known Watcom LE images. It uses only the local inputs be
 |---|---|
 | July 1996 Beta2 | `824bcf84a6bff6f3b98ec8eb94e376b37ee55eb0a2fa1dbbb3d4a3b6f3249d1e` |
 | November 1996 patched v1.1 | `2a0a51a5a8170cb7555cc0a745c08ed371c1500503d5cec08d77190d39822a3f` |
-| Optional MAP | ASCII [RE helpers](https://github.com/mefistotelis/genewars-re-helpers) v1.1 layout with an Address / Publics by Value table. Limit 8 MiB per input. |
+| Optional MAP | ASCII [RE helpers](https://github.com/mefistotelis/genewars-re-helpers) v1.1 layout with an Address / Publics by Value table. Limit 8 MiB per input. Expected results in REPRODUCE use helpers `a85d5c51` blob `ea52cdc7…`, SHA-256 `cef26954…` (LF). |
 
 Mefistotelis described the [v1.1 recovery goal](https://github.com/mefistotelis/genewars-re-helpers/issues/3). The coordinate check reflects the [consumer's use of the parsed number](https://github.com/mefistotelis/le_disasm/blob/7223572a56a8c7223e82ba0585380188ed784381/src/symbol_ld_map.cpp#L212-L229). Atlas does not run or emulate the disassembler. An issue in the audit is a prompt to investigate.
 
