@@ -53,12 +53,26 @@ class RealBuilds(unittest.TestCase):
                 self.assertEqual(got["first_memory_only"]["va"], memory)
                 self.assertIsNone(got["first_memory_only"]["file"])
 
-    def test_s_family_stops_on_uncovered_convention(self):
-        # Both S images end with an object that has zero file pages.
-        for key in ("s.j", "s.v11"):
+    def test_s_family_loads_with_one_typed_out_of_object_target(self):
+        # Zero-page object 3 (W-1) and one W-2 target each. Counts and rows were
+        # recomputed without Atlas code: a8/s_independent_check.py (spec recount
+        # plus the accepted UNITS-1-A4 le_w2 loader).
+        cases = {"s.j": (9333, 0x10000 + 0x9B4E, 0x1813D1, 0xF331),
+                 "s.v11": (9575, 0x10000 + 0x9ECE, 0x181321, 0xE1F1)}
+        for key, (records, site, offset, excess) in cases.items():
             with self.subTest(build=key):
-                self.assertEqual(self.result[key]["coverage"], "unsupported")
-                self.assertEqual(self.result[key]["family"], "S")
+                got = self.result[key]
+                self.assertEqual((got["family"], got["coverage"]), ("S", "loaded"))
+                self.assertEqual(got["relocation_records"], records)
+                self.assertEqual(got["objects"][2]["backed"], 0)
+                ooo, = got["out_of_object"]
+                self.assertEqual((ooo["site"], ooo["target_object"], ooo["target_offset"], ooo["excess"]),
+                                 (site, 2, offset, excess))
+
+    def test_gw_builds_have_no_out_of_object_target(self):
+        for key in EXPECTED:
+            with self.subTest(build=key):
+                self.assertEqual(self.result[key]["out_of_object"], [])
 
 
 if __name__ == "__main__":

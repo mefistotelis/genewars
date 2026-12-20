@@ -60,6 +60,44 @@ class ZeroPageObjectTests(unittest.TestCase):
             layout(with_zero_page_object(start=1))
 
 
+def with_fixups(records, flags=0x2043):
+    # with_zero_page_object() whose page-1 fixups are the given (kind, delta, object, offset) records.
+    data = with_zero_page_object(flags=flags)
+    image = layout(bytes(data))
+    start, end = image["records"], image["records_end"]
+    body = b"".join(struct.pack("<BBhBH", k, 0, d, o, off) for k, d, o, off in records)
+    grow = len(body) - (end - start)
+    assert grow >= 0 and not any(data[end:end + grow])
+    data[start:end + grow] = body
+    struct.pack_into("<I", data, image["fixups"] + 4, len(body))
+    struct.pack_into("<I", data, 64 + 0x70, struct.unpack_from("<I", data, 64 + 0x70)[0] + grow)
+    return bytes(data)
+
+
+class OutOfObjectTargetTests(unittest.TestCase):
+    """W-2: one typed out-of-object target per image, never read through."""
+
+    def test_one_target_is_kept_typed(self):
+        data = with_fixups([(7, 4, 2, 0x180)])
+        image = layout(data)
+        image["fixups"] = relocations(data, image)
+        self.assertEqual(image["fixups"], [[4100, 2, 0x180, 4, 320]])
+        hit, = references(image, 4100)
+        self.assertEqual((hit["target_kind"], hit["target_va"], hit["excess"]), ("OUT_OF_OBJECT", None, 0x80))
+        self.assertEqual(references(image, 0x2000 + 0x180), [])
+
+    def test_second_site_is_refused(self):
+        data = with_fixups([(7, 4, 2, 0x180), (7, 8, 2, 0x190)])
+        with self.assertRaisesRegex(ValueError, "W-2 cap"):
+            relocations(data, layout(data))
+
+    def test_executable_or_16_bit_target_is_refused(self):
+        for records, flags in (([(7, 4, 1, 0x40)], 0x2043), ([(5, 4, 2, 0x180)], 0x2043)):
+            data = with_fixups(records, flags)
+            with self.subTest(records=records), self.assertRaisesRegex(ValueError, "invalid relocation target"):
+                relocations(data, layout(data))
+
+
 class ReaderTests(unittest.TestCase):
     def setUp(self):
         self.data = sample()

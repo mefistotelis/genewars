@@ -13,6 +13,7 @@ def relocations(data, image):
     objects = image["objects"]
     records = []
     seen = {}
+    out_of_object = set()
     for page, (left, right) in enumerate(zip(offsets, offsets[1:]), 1):
         require(left <= right, "descending relocation offsets")
         segment, page_offset = owners[page]
@@ -30,9 +31,18 @@ def relocations(data, image):
             require(after <= end, "truncated relocation target")
             target = int.from_bytes(data[cursor+4:mid], "little")
             offset = int.from_bytes(data[mid:after], "little")
-            require(1 <= target <= len(objects) and offset <= objects[target-1]["size"],
-                    "invalid relocation target")
+            require(1 <= target <= len(objects), "invalid relocation target")
             source = obj["base"] + page_offset + delta
+            tobj = objects[target-1]
+            if offset > tobj["size"]:
+                # W-2 (UNITS-1-A4): a 32-bit offset into a non-executable object,
+                # strictly past its end, is kept as a typed out-of-object target.
+                # It is never read through, clamped or re-targeted. One write site
+                # per image; a second distinct site is refused.
+                require(width == 4 and not tobj["flags"] & 4, "invalid relocation target")
+                if out_of_object and source not in out_of_object:
+                    raise ValueError("W-2 cap: more than one out-of-object relocation target")
+                out_of_object.add(source)
             key = (target, offset, width)
             if source in seen:
                 require(seen[source] == key, "conflicting relocation")
@@ -51,7 +61,11 @@ def references(image, va):
         obj = image["objects"][segment-1]
         target = obj["base"] + offset
         marker = offset == obj["size"]
-        if site == va or (target == va and not marker):
-            hits.append(dict(site=site, target_object=segment, target_offset=offset,
-                             target_va=None if marker else target, width=width, record=record))
+        outside = offset > obj["size"]          # W-2 typed target: never a location
+        if site == va or (target == va and not marker and not outside):
+            hit = dict(site=site, target_object=segment, target_offset=offset,
+                       target_va=None if marker or outside else target, width=width, record=record)
+            if outside:
+                hit.update(target_kind="OUT_OF_OBJECT", excess=offset - obj["size"])
+            hits.append(hit)
     return hits

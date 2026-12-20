@@ -56,7 +56,11 @@ def inspect(key, path):
     result.update(coverage="loaded",
                   objects=[dict(number=o["number"], base=o["base"], size=o["size"],
                                 flags=o["flags"], backed=o["backed"]) for o in objects],
-                  relocation_records=len(records), first_memory_only=memory)
+                  relocation_records=len(records), first_memory_only=memory,
+                  out_of_object=[dict(site=s, target_object=t, target_offset=o,
+                                      excess=o - objects[t-1]["size"], record=r,
+                                      kind="OUT_OF_OBJECT (W-2): typed, never read through")
+                                 for s, t, o, w, r in records if o > objects[t-1]["size"]])
     return result
 
 
