@@ -10,6 +10,7 @@ from .index import create, load, save, summary
 from .inputs import PINS
 from . import notes
 from . import similarity
+from . import similarity_gx
 from .map_reader import audit_map, read_map
 from .query import at, find
 
@@ -57,9 +58,17 @@ def parser():
     notes_cmd.add_argument("--query", required=True)
     notes_cmd.add_argument("--limit", type=int, default=5)
     sim = commands.add_parser("similar", help="cross-build candidates from stored similarity results")
-    sim.add_argument("--build", choices=("v10", "v11"), required=True)
-    sim.add_argument("--va", type=number, required=True)
+    sim.add_argument("--source", choices=("auto", "split-merge", "gx"), default="auto",
+                     help="split-merge: 31-row v1.0/v1.1 table (build v10 or v11); gx: stored GX neighbour lists "
+                          "(Atlas build keys; GX keys gw.d1, gw.d2, s.r also accepted). auto: split-merge for "
+                          "v10/v11, otherwise gx")
+    sim.add_argument("--build", help="v10/v11 for split-merge; gw.j gw.demo1 gw.v10 gw.demo2 gw.v11 s.j s.v11 for gx")
+    sim.add_argument("--va", type=number, help="any address inside a stored unit (gx) or an exact region start")
+    sim.add_argument("--obj", type=int, help="gx: LE object number, with --offset")
+    sim.add_argument("--offset", type=number, help="gx: object-relative offset, with --obj")
+    sim.add_argument("--id", help="gx: stored unit id, e.g. er2/gw.v11/1/0007df50")
     sim.add_argument("--table", help="stored region table (default: shipped split/merge extract)")
+    sim.add_argument("--data", help="gx: dataset folder (default: shipped data/similar, verified against MANIFEST.json)")
     build = commands.add_parser("build", help="create a new private index")
     build.add_argument("--beta", required=True)
     build.add_argument("--v11", required=True)
@@ -91,6 +100,14 @@ def run(args):
     if args.action == "notes":
         return notes.search(notes.build(), args.query, args.limit)
     if args.action == "similar":
+        source = args.source
+        if source == "auto":
+            source = "split-merge" if args.build in ("v10", "v11") and args.id is None and args.obj is None else "gx"
+        if source == "gx":
+            return similarity_gx.lookup(args.build, args.va, args.obj, args.offset, args.id,
+                                        args.data or similarity_gx.DATA)
+        require(args.build in ("v10", "v11") and args.va is not None,
+                "split-merge needs --build v10|v11 and --va")
         return similarity.candidates(similarity.load(args.table or similarity.DEFAULT), args.build, args.va)
     if args.action == "build":
         index = create(args.beta, args.v11, args.map)
