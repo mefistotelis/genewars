@@ -20,6 +20,7 @@ Follow [Reproduce a result](REPRODUCE.md) to build an index from your files. Try
 | Question | Command after indexing |
 |---|---|
 | What do these notes say about a claim? | `python -B -m atlas notes --query LbSpriteDraw_` (lexical, no index; each hit shows path, revision and status such as `withdrawn`; vector search is optional and not shipped) |
+| Which v1.1 regions might a v1.0 region have split or merged into? | `python -B -m atlas similar --build v10 --va 0x3ff40` (stored results, threshold 0.90; output is a candidate, never an identity; see [examples/similarity](examples/similarity/README.md)) |
 | Where did this spelling come from? | `python -B -m atlas find --index local.atlas.json --name ser_start_` |
 | Does an address have a backing byte? | `python -B -m atlas at --index local.atlas.json --build gw.v11 --va 0x19CA6C` |
 | Which MAP lines require attention? | `python -B -m atlas audit --index local.atlas.json` |

@@ -8,6 +8,7 @@ from .builds import report
 from .index import create, load, save, summary
 from .inputs import PINS
 from . import notes
+from . import similarity
 from .map_reader import audit_map, read_map
 from .query import at, find
 
@@ -54,6 +55,10 @@ def parser():
     notes_cmd = commands.add_parser("notes", help="lexical search over the public notes (no index needed)")
     notes_cmd.add_argument("--query", required=True)
     notes_cmd.add_argument("--limit", type=int, default=5)
+    sim = commands.add_parser("similar", help="cross-build candidates from stored similarity results")
+    sim.add_argument("--build", choices=("v10", "v11"), required=True)
+    sim.add_argument("--va", type=number, required=True)
+    sim.add_argument("--table", help="stored region table (default: shipped split/merge extract)")
     build = commands.add_parser("build", help="create a new private index")
     build.add_argument("--beta", required=True)
     build.add_argument("--v11", required=True)
@@ -84,6 +89,8 @@ def run(args):
         return report(args.bin)
     if args.action == "notes":
         return notes.search(notes.build(), args.query, args.limit)
+    if args.action == "similar":
+        return similarity.candidates(similarity.load(args.table or similarity.DEFAULT), args.build, args.va)
     if args.action == "build":
         index = create(args.beta, args.v11, args.map)
         save(index, args.out)
