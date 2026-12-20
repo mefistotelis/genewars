@@ -19,3 +19,16 @@ to `0x51710`, `0x3FF40` to `0x2D220/0x2D460`), a failed alternative (reading `0x
 a boundary-shift control (a moved start returns nothing) and a dropped link (the name no longer carries).
 Not answered here: whether callers can still enter the second and third pieces separately. That needs the
 listings and callers. Results need their own D-n and evidence-rule decision before anyone calls them findings.
+
+## What `atlas similar` can and cannot do (checked 2026-12-20)
+
+It is a lookup, not a search. It reads the shipped 31-row extract (or any CSV passed with `--table` that has the
+same columns) and returns the stored partners for one exact region start in one build. It never rescores,
+tokenises code, opens an executable or builds an index.
+
+- Query a stored start (`--build v10 --va 0x3ff40`): returns the one-to-many group, `consistent` true.
+- Query any other address (`--build v10 --va 0x12345`, or `0x3ff44`, one byte off a stored start): returns
+  `candidates: []`, shape `none`. That means only "not in this extract". It does not mean no similar function exists.
+- It covers v1.0 to v1.1 split and merge rows only. One-to-one matches and other rule classes are not in the extract.
+- Arbitrary candidate search over any address or function is not implemented. It needs the private region table and
+  the token comparison, which are not shipped.
