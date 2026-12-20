@@ -25,7 +25,7 @@
   }
  },
  "frozen_run": "2026-11-10",
- "generation_command": "python -B tools/re/bbi/export_atlas_similar.py",
+ "generation_command": "private exporter, not part of this repository",
  "generator_git_rev": "519790e74a40dbd4ffd067c593a9ec8579fb0d72",
  "generator_rule_version": "gx-neighbours-1",
  "gx_report": {

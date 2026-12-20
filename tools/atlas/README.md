@@ -43,7 +43,7 @@ It is a lookup in stored results, not a search. It never rescores, embeds, token
 - Every hit carries `rank`, `cosine`, `size_ratio`, `call_jaccard`, `shared_constants`, `exact_text`, the candidate's build identity, object, spans and addresses, and provenance (dataset sha256, generator rule `gx-neighbours-1`, generator and exporter git revisions, source file hashes).
 - **Limits:** the neighbours come from embeddings of masked, heuristic and possibly truncated (2,400 characters) listing text. About three in four unit texts duplicate another, so ties are common. The unit set is incomplete in an unknown way. The run is frozen at 2026-11-10 and is not recomputed. The data files are checked against `MANIFEST.json` on every query; a changed file stops the command.
 - **Not offered:** embeddings, vectors, new embeddings of code you supply, vector search and portable vector RAG. They stay deferred (operator, 2026-12-21). The data holds no instruction bytes, mnemonics, listing text or masked text.
-- Regenerate (private workspace only): `python -B tools/re/bbi/export_atlas_similar.py`.
+- Regeneration: the exporter is a private tool and is not part of this repository. The data files are frozen and checked against `MANIFEST.json`.
 
 ## What the evidence means
 
