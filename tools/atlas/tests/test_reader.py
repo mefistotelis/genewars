@@ -36,6 +36,30 @@ def sample():
     return data
 
 
+def with_zero_page_object(flags=0x2043, start=2):
+    # sample() plus a second object of 0x100 bytes that owns no LE page.
+    data = sample()
+    for field in (0x48, 0x68, 0x6c, 0x70, 0x80):
+        struct.pack_into("<I", data, 64 + field, struct.unpack_from("<I", data, 64 + field)[0] + 24)
+    struct.pack_into("<I", data, 64 + 0x44, 2)
+    return data[:284] + struct.pack("<6I", 0x100, 0x2000, flags, start, 0, 0) + data[284:]
+
+
+class ZeroPageObjectTests(unittest.TestCase):
+    def test_accepted_form_is_all_virtual(self):
+        objects = layout(with_zero_page_object())["objects"]
+        self.assertEqual(objects[1]["backed"], 0)
+        self.assertIsNone(locate(objects, va=0x2000)["file"])
+
+    def test_executable_zero_page_object_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "zero-page"):
+            layout(with_zero_page_object(flags=0x2045))
+
+    def test_other_start_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "zero-page"):
+            layout(with_zero_page_object(start=1))
+
+
 class ReaderTests(unittest.TestCase):
     def setUp(self):
         self.data = sample()

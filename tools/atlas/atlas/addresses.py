@@ -39,7 +39,13 @@ def layout(data):
         require(all(base >= obj["base"] + obj["size"] or base + size <= obj["base"]
                     for obj in objects), "overlapping objects")
         file_start = first + (start - 1) * page_size
-        backed = min(total * page_size, size, end - file_start)
+        if total == 0:
+            # A zero-page object is all zero-filled memory. Only the observed form is accepted:
+            # non-executable, with its page start one past the last physical page (as in S.EXE).
+            require(start == count + 1 and not flags & 4, "invalid zero-page object")
+            backed = 0
+        else:
+            backed = min(total * page_size, size, end - file_start)
         require(backed >= 0 and (total - 1) * page_size < size, "invalid object pages")
         objects.append(dict(number=i+1, base=base, size=size, flags=flags,
                             file_start=file_start, backed=backed))
