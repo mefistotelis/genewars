@@ -1,0 +1,199 @@
+{
+ "builds": {
+  "gw.d1": {
+   "atlas_key": "gw.demo1",
+   "family": "GW",
+   "gx_key": "gw.d1",
+   "objects": [
+    {
+     "base": 65536,
+     "number": 1,
+     "size": 942896
+    },
+    {
+     "base": 1048576,
+     "number": 2,
+     "size": 131
+    },
+    {
+     "base": 1114112,
+     "number": 3,
+     "size": 709872
+    },
+    {
+     "base": 1835008,
+     "number": 4,
+     "size": 4944
+    }
+   ],
+   "sha256": "6a144c70b3ab60d8234507712bc8f165066657cb3517fd8d666d83b63c8be2bf",
+   "upstream_file": "gw-genewars-demo1-aug_1996.exe"
+  },
+  "gw.d2": {
+   "atlas_key": "gw.demo2",
+   "family": "GW",
+   "gx_key": "gw.d2",
+   "objects": [
+    {
+     "base": 65536,
+     "number": 1,
+     "size": 910640
+    },
+    {
+     "base": 983040,
+     "number": 2,
+     "size": 131
+    },
+    {
+     "base": 1048576,
+     "number": 3,
+     "size": 695264
+    },
+    {
+     "base": 1769472,
+     "number": 4,
+     "size": 4944
+    }
+   ],
+   "sha256": "42d54a3e1ebb0d2e15664fa69ba10cc5899d3737dbdbedc8bfa389da6399d1c7",
+   "upstream_file": "gw-genewars-demo2-sep_1996.exe"
+  },
+  "gw.j": {
+   "atlas_key": "gw.j",
+   "family": "GW",
+   "gx_key": "gw.j",
+   "objects": [
+    {
+     "base": 65536,
+     "number": 1,
+     "size": 965680
+    },
+    {
+     "base": 1048576,
+     "number": 2,
+     "size": 300
+    },
+    {
+     "base": 1114112,
+     "number": 3,
+     "size": 734704
+    },
+    {
+     "base": 1900544,
+     "number": 4,
+     "size": 4944
+    }
+   ],
+   "sha256": "824bcf84a6bff6f3b98ec8eb94e376b37ee55eb0a2fa1dbbb3d4a3b6f3249d1e",
+   "upstream_file": "gw-genewars-beta2-jul_1996.exe"
+  },
+  "gw.v10": {
+   "atlas_key": "gw.v10",
+   "family": "GW",
+   "gx_key": "gw.v10",
+   "objects": [
+    {
+     "base": 65536,
+     "number": 1,
+     "size": 911408
+    },
+    {
+     "base": 983040,
+     "number": 2,
+     "size": 131
+    },
+    {
+     "base": 1048576,
+     "number": 3,
+     "size": 695488
+    },
+    {
+     "base": 1769472,
+     "number": 4,
+     "size": 4944
+    }
+   ],
+   "sha256": "4bdf296febc88984aab6939fe3f3ef3196891f0be9bcb84a9283ab3b668a60ba",
+   "upstream_file": "gw-genewars-1_0-sep_1996.exe"
+  },
+  "gw.v11": {
+   "atlas_key": "gw.v11",
+   "family": "GW",
+   "gx_key": "gw.v11",
+   "objects": [
+    {
+     "base": 65536,
+     "number": 1,
+     "size": 911664
+    },
+    {
+     "base": 983040,
+     "number": 2,
+     "size": 150
+    },
+    {
+     "base": 1048576,
+     "number": 3,
+     "size": 691280
+    },
+    {
+     "base": 1769472,
+     "number": 4,
+     "size": 4944
+    }
+   ],
+   "sha256": "2a0a51a5a8170cb7555cc0a745c08ed371c1500503d5cec08d77190d39822a3f",
+   "upstream_file": "gw-genewars-1_1-nov_1996.exe"
+  },
+  "s.j": {
+   "atlas_key": "s.j",
+   "family": "S",
+   "gx_key": "s.j",
+   "objects": [
+    {
+     "base": 65536,
+     "number": 1,
+     "size": 269276
+    },
+    {
+     "base": 393216,
+     "number": 2,
+     "size": 1515680
+    },
+    {
+     "base": 1966080,
+     "number": 3,
+     "size": 4100
+    }
+   ],
+   "sha256": "76f872bcca0b1b68b6681af8ea68935eb06a457f3f2d1a6999079dd762ba984a",
+   "upstream_file": "s-genewars-beta2-jul_1996.exe"
+  },
+  "s.r": {
+   "atlas_key": "s.v11",
+   "family": "S",
+   "gx_key": "s.r",
+   "objects": [
+    {
+     "base": 65536,
+     "number": 1,
+     "size": 273148
+    },
+    {
+     "base": 393216,
+     "number": 2,
+     "size": 1519920
+    },
+    {
+     "base": 1966080,
+     "number": 3,
+     "size": 4100
+    }
+   ],
+   "sha256": "67a0e626aeaf6d56ea4f2504e3c05ccfa7259997c8efc37ed8638c15dcab9b32",
+   "upstream_file": "s-genewars-1_1-nov_1996.exe"
+  }
+ },
+ "note": "GX s.r is the S retail blob; its pinned file is Atlas s.v11 (identical bytes to the S 1.0 file).",
+ "source": "LE object tables read with atlas.addresses.layout from the pinned executables (genewars-re-helpers a85d5c517b524aa4906a720330ed1435bf8b65cf)"
+}

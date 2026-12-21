@@ -1,0 +1,76 @@
+{
+ "export_version": "atlas-similar-gx-1",
+ "files": {
+  "builds.json": {
+   "bytes": 3797,
+   "rows": 7,
+   "sha256": "d7cebdd57c7f6641681864325c9fee4d6a79ec2b896c55564f2f3e6142fa154b"
+  },
+  "neighbours_gw.jsonl.gz": {
+   "bytes": 1107733,
+   "rows": 18500,
+   "sha256": "124ffd085f2a11835ce611bd33b5733e32e523397750997d4ec2420a73dcc626"
+  },
+  "neighbours_sexe.jsonl.gz": {
+   "bytes": 235161,
+   "rows": 3290,
+   "sha256": "455331bff4debe4cd0611fb40c22d3507003e8ab8eb3fc81a68dd0eabee7db84"
+  },
+  "units.jsonl.gz": {
+   "bytes": 226456,
+   "rows": 21790,
+   "sha256": "5ecb1acbf0a00abd784d9d2e1473e9803c01266482dc0af46c8ff49a55b6d5dd"
+  }
+ },
+ "frozen_run": "2026-11-10",
+ "generation": {
+  "corroboration_fields": {
+   "call_jaccard": "Jaccard index of the sets of numeric direct call operands in the listing text; null when both sets are empty",
+   "exact_text": "the two masked texts are identical (1) or not (0)",
+   "note": "lexical corroboration only, not relocated-target equivalence",
+   "shared_constants": "number of distinct numeric operand tokens (non-call instructions) the two units share",
+   "size_ratio": "query span-byte sum divided by candidate span-byte sum"
+  },
+  "frozen_run": "2026-11-10",
+  "k": 10,
+  "method": "gx-texts-1: masked listing text per code unit, limited to 2,400 characters at an instruction boundary; embedding vectors L2-normalised; cosine similarity; top k=10 neighbours from other builds",
+  "model": {
+   "ollama_digest": "63bc01b981da0e235c5000ff58c8ea807d270ce57cb3aa4a536123b932cae5b2",
+   "quantisation": "Q4_K_M",
+   "reference": "maternion/nemotron-3.5-embed:8b",
+   "upstream": "NVIDIA Nemotron-3.5-Embed-8B",
+   "weights_or_vectors_shipped": false
+  },
+  "regeneration": "not supported externally (private exporter and inputs)",
+  "similarity": "cosine on L2-normalised embedding vectors",
+  "text_rule": "gx-texts-1"
+ },
+ "generation_command": "private exporter, not part of this repository",
+ "generator_rule_version": "gx-neighbours-1",
+ "gx_report": {
+  "name": "GX_neighbours.json",
+  "neighbours": {
+   "gw": 185000,
+   "sexe": 32900
+  },
+  "sha256": "aa22657a22a6d5d61f7a020643ed1d721206decce461cde05af2ac19802d4e29",
+  "units": {
+   "gw": 18500,
+   "sexe": 3290
+  }
+ },
+ "internal_provenance": "internal provenance record (exporter and generator revisions, private; not shipped)",
+ "label": "candidate (LEAD, authority NONE, not an identity)",
+ "source_sha256": {
+  "GX_texts.json": "f28472f6bb1c5644f04f363dfd57762dfabdbde37269d0428f0ded573c416fe3",
+  "P12A_listings.jsonl": "2cb97e9139c39077a87a92e6f7b7b03df56d558a1359f5d570c1a616d49358b5",
+  "neighbours_gw.jsonl": "09955d37fc1e9a90360d1332a1d83a786b54a99905cb2002fd8a4ad62d1922ae",
+  "neighbours_sexe.jsonl": "1e64b0918a18749d757ceea559ede59563a3073429b6d6dfb0ab22e2552efffb",
+  "nemo8_q4.document.texts_gw.f16": "edb957747d07a5620c4afa346d1824baffb72f0eb9770dafb88dfa63eeb2445f",
+  "nemo8_q4.document.texts_gw.idx.jsonl": "2a91e559826cf021c29285696f72936e03675f1c164e71fb70788baffe4c9565",
+  "nemo8_q4.document.texts_sexe.f16": "5e8e71c808462b29883a5275548318edc3c030bc049e5e02efa58eda427fb5b5",
+  "nemo8_q4.document.texts_sexe.idx.jsonl": "beb27398aea21c748861c4765919f05859506207c33d50f5a388954900a734d0",
+  "texts_gw.jsonl": "04733dc071f0f571e47ec610a0cc4a37df4f732f55a3baa873c9396cec67bc7b",
+  "texts_sexe.jsonl": "f0dae63e83e12a1f19fc5d612655ce7ca2a218f5dcdea00476fe55e16787268b"
+ }
+}
