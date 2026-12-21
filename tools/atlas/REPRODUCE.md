@@ -14,6 +14,20 @@ All three files are in [genewars-re-helpers](https://github.com/mefistotelis/gen
 
 A Windows checkout with `core.autocrlf=true` writes the MAP with CRLF line endings. That copy has a different SHA-256 but the same Git blob. Check the MAP with `git rev-parse HEAD:symbols/gw-genewars-1_1-nov_1996.map` or fetch it with `git show` to keep the LF bytes. Atlas reads both forms the same way. Only the recorded `inputs.map` hash differs.
 
+### Get the pinned MAP and check it
+
+These commands work in any shell and keep the LF bytes. They need Git and Python.
+
+```
+git clone -c core.autocrlf=false https://github.com/mefistotelis/genewars-re-helpers
+cd genewars-re-helpers
+git checkout a85d5c517b524aa4906a720330ed1435bf8b65cf
+git rev-parse HEAD:symbols/gw-genewars-1_1-nov_1996.map
+python -c "import hashlib,sys; b=open(sys.argv[1],'rb').read(); print(len(b), hashlib.sha256(b).hexdigest())" symbols/gw-genewars-1_1-nov_1996.map
+```
+
+The `rev-parse` line must print `ea52cdc77d7b7d2b757f022eb90eace496790bff`. The last line must print `82949 cef26954169367e40a76d02d5589fdff4ff8a19327fbccaeb89321fcb3f6f22a`. If the blob matches but the size is 85,218, the file was written with CRLF line endings. Atlas gives the same results, but the recorded hash differs. Check the two executables in `bin/` the same way against the table above. Pass `symbols/gw-genewars-1_1-nov_1996.map` to `--map`. Do not use a MAP from another commit: the first upstream version (74,424 bytes, 2,014 rows) gives a different digest.
+
 ## Build a private index
 
 Replace the three example paths. Leave out `--map` and its argument for an executable-only run.
