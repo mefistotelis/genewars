@@ -77,4 +77,4 @@ Commands print JSON to standard output. Address fields are decimal with selected
 
 ## Repeat the real-file tests
 
-Set `ATLAS_BETA` and `ATLAS_V11` to absolute executable paths in your environment. Run `python -B -m unittest discover -s tests` again. The optional tests create private temporary outputs inside the working directory and use an invented MAP to test invalidation. They leave your own MAP untouched. You can run the tests from a writable copy of this directory alone.
+Set `ATLAS_BETA` and `ATLAS_V11` to absolute executable paths in your environment. This enables two reader tests. Also set `ATLAS_BIN` to a helpers `bin/` folder holding the supported builds to enable the other three of the five skipped tests. Run `python -B -m unittest discover -s tests` again. The optional tests create private temporary outputs inside the working directory and use an invented MAP to test invalidation. They leave your own MAP untouched. You can run the tests from a writable copy of this directory alone.

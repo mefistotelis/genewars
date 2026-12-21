@@ -10,8 +10,10 @@ Method: the rule compared generalised instruction tokens (immediates and address
 region and 2-4 adjacent regions with a sequence ratio threshold of 0.90. The threshold is a selection rule,
 not a probability that a developer split or merged a function.
 
-```powershell
-& $PY -B -m atlas similar --build v10 --va 0x3ff40
+From the `tools/atlas` folder, with `python` as your Python 3 interpreter:
+
+```sh
+python -B -m atlas similar --build v10 --va 0x3ff40
 ```
 
 Every result is a candidate, never an identity. The tests cover the two plan leads (`0x66240/0x66300/0x66360`
@@ -27,7 +29,7 @@ same columns) and returns the stored partners for one exact region start in one 
 tokenises code, opens an executable or builds an index.
 
 - Query a stored start (`--build v10 --va 0x3ff40`): returns the one-to-many group, `consistent` true.
-- Query any other address (`--build v10 --va 0x12345`, or `0x3ff44`, one byte off a stored start): returns
+- Query any other address (`--build v10 --va 0x12345`, or `0x3ff44`, four bytes off a stored start): returns
   `candidates: []`, shape `none`. That means only "not in this extract". It does not mean no similar function exists.
 - It covers v1.0 to v1.1 split and merge rows only. One-to-one matches and other rule classes are not in the extract.
 - Arbitrary candidate search over any address or function is not implemented. It needs the private region table and

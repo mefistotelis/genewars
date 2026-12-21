@@ -11,7 +11,7 @@ python -B -m atlas demo
 python -B -m unittest discover -s tests
 ```
 
-The demo invents two labels for the same address. Both survive. A second build puts the same spelling at a different address. A memory-only location has no file byte. The last row of the first table claims the right number in the wrong object. Look for `expected_rejection` at line 5. The tests skip two real-file cases until you supply the executables.
+The demo invents two labels for the same address. Both survive. A second build puts the same spelling at a different address. A memory-only location has no file byte. The last row of the first table claims the right number in the wrong object. Look for `expected_rejection` at line 5. Five tests skip until you supply real files. `ATLAS_BETA` and `ATLAS_V11` enable two of them. `ATLAS_BIN` (a helpers `bin/` folder with the supported builds) enables the other three.
 
 ## Try a question of your own
 
@@ -19,7 +19,7 @@ Follow [Reproduce a result](REPRODUCE.md) to build an index from your files. Try
 
 | Question | Command after indexing |
 |---|---|
-| What do these notes say about a claim? | `python -B -m atlas notes --query LbSpriteDraw_` (lexical, no index; each hit shows path, revision and status such as `withdrawn`; vector search is optional and not shipped) |
+| What do these notes say about a claim? | `python -B -m atlas notes --query LbSpriteDraw_` (lexical, no index; each hit shows path, a content fingerprint, an optional Git revision (null outside a git checkout, so null in archives) and a section-local status such as `withdrawn`; a default `public` status certifies nothing and does not override a withdrawal in another section of the same file; vector search is optional and not shipped) |
 | Which v1.1 regions might a v1.0 region have split or merged into? | `python -B -m atlas similar --build v10 --va 0x3ff40` (stored results, threshold 0.90; output is a candidate, never an identity; see [examples/similarity](examples/similarity/README.md)) |
 | Which stored candidates exist in other builds for the code at this address? | `python -B -m atlas similar --build gw.v11 --va 0x10074` (or `--obj 1 --offset 0x74`, or `--id er2/gw.v11/1/00000060`; stored GX neighbour lists, see below) |
 | Where did this spelling come from? | `python -B -m atlas find --index local.atlas.json --name ser_start_` |

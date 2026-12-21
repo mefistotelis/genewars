@@ -1,6 +1,8 @@
 """Lexical search over the public Atlas notes, standard library only.
 
-Every hit carries its source path, revision and status. Vectors are not
+Every hit carries its source path, an optional Git revision (None outside a
+git checkout) and a section-local status. A default `public` status certifies
+nothing. Vectors are not
 offered: `VECTORS` records why, so a reader never mistakes absence for a
 silent fallback.
 """
