@@ -31,7 +31,7 @@ The two pinned files should produce these observations. Relocation counts includ
 | `gw.j` | 4,406 including unsupported kinds | 25,830 |
 | `gw.v11` | No embedded names read | 25,204 |
 
-With the MAP above, the v1.1 build reports 2,257 rows, `logical_sha256` `e46abce0fdb37d9f542cd3e63b7ceb4d34bdcee488cc3eba0fbfd430666d1077` and three `map_issues`. Lines 1080–1082 give segment 2 with small offsets that the reader rejects as pre-based addresses. This shows a convention difference to test. It does not show an error in the MAP.
+With the MAP above, the v1.1 build reports 2,257 rows, `logical_sha256` `e46abce0fdb37d9f542cd3e63b7ceb4d34bdcee488cc3eba0fbfd430666d1077` and three `map_issues`. Compare `logical_sha256` from the build summary, not the outer `digest` field of the saved index. A CRLF copy of the same MAP gives the same digest. The earlier upstream MAP (74,424 bytes, 2,014 rows) is a different file and gives a different digest. Lines 1080–1082 give segment 2 with small offsets that the reader rejects as pre-based addresses. This shows a convention difference to test. It does not show an error in the MAP.
 
 Build a second index with identical inputs. Compare `logical_sha256` for the decoded image rows and check the reported file hashes separately. The logical digest omits paths and malformed MAP lines. Review `map_issues` as well.
 
