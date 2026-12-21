@@ -35,8 +35,6 @@
   "k": 10,
   "method": "gx-texts-1: masked listing text per code unit, limited to 2,400 characters at an instruction boundary; embedding vectors L2-normalised; cosine similarity; top k=10 neighbours from other builds",
   "model": {
-   "licence": "OpenMDW-1.1 (as stated on the model card; full text not reviewed)",
-   "licence_checked": "2026-12-21",
    "ollama_digest": "63bc01b981da0e235c5000ff58c8ea807d270ce57cb3aa4a536123b932cae5b2",
    "quantisation": "Q4_K_M",
    "reference": "maternion/nemotron-3.5-embed:8b",
