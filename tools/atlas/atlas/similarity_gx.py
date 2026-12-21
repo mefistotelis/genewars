@@ -144,8 +144,8 @@ def _unit_result(data, index):
 def provenance(data):
     m = data["manifest"]
     return {"export_version": m["export_version"], "frozen_run": m["frozen_run"],
-            "generator_rule_version": m["generator_rule_version"], "generator_git_rev": m["generator_git_rev"],
-            "exporter_git_rev": m["exporter_git_rev"],
+            "generator_rule_version": m["generator_rule_version"],
+            "internal_provenance": m["internal_provenance"], "generation": m["generation"],
             "dataset_sha256": {n: f["sha256"] for n, f in m["files"].items()},
             "gx_report_sha256": m["gx_report"]["sha256"],
             "source_sha256": {k: v for k, v in m["source_sha256"].items()

@@ -116,7 +116,11 @@ class AddressTests(unittest.TestCase):
             self.assertIn(phrase, text)
         prov = found["provenance"]
         self.assertEqual(prov["generator_rule_version"], "gx-neighbours-1")
-        self.assertEqual(len(prov["generator_git_rev"]), 40)
+        self.assertNotIn("generator_git_rev", prov)
+        self.assertNotIn("exporter_git_rev", prov)
+        self.assertEqual(prov["generation"]["regeneration"], "not supported externally (private exporter and inputs)")
+        self.assertEqual(prov["generation"]["model"]["ollama_digest"],
+                         "63bc01b981da0e235c5000ff58c8ea807d270ce57cb3aa4a536123b932cae5b2")
         self.assertEqual(prov["source_sha256"]["neighbours_gw.jsonl"],
                          "09955d37fc1e9a90360d1332a1d83a786b54a99905cb2002fd8a4ad62d1922ae")
         self.assertIn("units.jsonl.gz", prov["dataset_sha256"])

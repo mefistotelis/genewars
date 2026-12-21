@@ -1,7 +1,5 @@
 {
  "export_version": "atlas-similar-gx-1",
- "exporter_git_rev": "c20d0d02628fac6eaa6072c0f557c26667a603bd",
- "exporter_tree_dirty": false,
  "files": {
   "builds.json": {
    "bytes": 3797,
@@ -25,8 +23,31 @@
   }
  },
  "frozen_run": "2026-11-10",
+ "generation": {
+  "corroboration_fields": {
+   "call_jaccard": "Jaccard index of the sets of numeric direct call operands in the listing text; null when both sets are empty",
+   "exact_text": "the two masked texts are identical (1) or not (0)",
+   "note": "lexical corroboration only, not relocated-target equivalence",
+   "shared_constants": "number of distinct numeric operand tokens (non-call instructions) the two units share",
+   "size_ratio": "query span-byte sum divided by candidate span-byte sum"
+  },
+  "frozen_run": "2026-11-10",
+  "k": 10,
+  "method": "gx-texts-1: masked listing text per code unit, limited to 2,400 characters at an instruction boundary; embedding vectors L2-normalised; cosine similarity; top k=10 neighbours from other builds",
+  "model": {
+   "licence": "OpenMDW-1.1 (as stated on the model card; full text not reviewed)",
+   "licence_checked": "2026-12-21",
+   "ollama_digest": "63bc01b981da0e235c5000ff58c8ea807d270ce57cb3aa4a536123b932cae5b2",
+   "quantisation": "Q4_K_M",
+   "reference": "maternion/nemotron-3.5-embed:8b",
+   "upstream": "NVIDIA Nemotron-3.5-Embed-8B",
+   "weights_or_vectors_shipped": false
+  },
+  "regeneration": "not supported externally (private exporter and inputs)",
+  "similarity": "cosine on L2-normalised embedding vectors",
+  "text_rule": "gx-texts-1"
+ },
  "generation_command": "private exporter, not part of this repository",
- "generator_git_rev": "519790e74a40dbd4ffd067c593a9ec8579fb0d72",
  "generator_rule_version": "gx-neighbours-1",
  "gx_report": {
   "name": "GX_neighbours.json",
@@ -40,6 +61,7 @@
    "sexe": 3290
   }
  },
+ "internal_provenance": "internal provenance record (exporter and generator revisions, private; not shipped)",
  "label": "candidate (LEAD, authority NONE, not an identity)",
  "source_sha256": {
   "GX_texts.json": "f28472f6bb1c5644f04f363dfd57762dfabdbde37269d0428f0ded573c416fe3",
