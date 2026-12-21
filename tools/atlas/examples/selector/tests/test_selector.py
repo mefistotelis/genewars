@@ -8,6 +8,8 @@ skipped when either input is missing.
 """
 import importlib.util
 import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -112,6 +114,20 @@ class OutputFolder(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             with self.assertRaises(rp.Refused):
                 rp.prepare_out(Path(d) / "bad<name")
+
+    def test_command_line_out_inside_checkout_refuses_without_traceback(self):
+        # Runs the script as a user would.  The check happens before --exe is read,
+        # so no executable or toolchain is needed.
+        for out in (EXAMPLE / "out", Path("out"), rp.CHECKOUT):
+            with self.subTest(out=str(out)):
+                r = subprocess.run([sys.executable, "-B", str(EXAMPLE / "reproduce.py"),
+                                    "--exe", "missing.exe", "--toolchain", "missing",
+                                    "--out", str(out)],
+                                   cwd=EXAMPLE, capture_output=True, text=True)
+                self.assertEqual(r.returncode, 2)
+                self.assertIn("REFUSED: --out must be outside the checkout", r.stdout)
+                self.assertNotIn("Traceback", r.stdout + r.stderr)
+                self.assertFalse((EXAMPLE / "out").exists())
 
     def test_good_out_is_created(self):
         with tempfile.TemporaryDirectory() as d:
