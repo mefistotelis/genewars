@@ -118,7 +118,7 @@ short realX;
 
 short realY;
 
-int mouseDebug;
+UBYTE mouseDebug;
 
 char unsigned cyanTables[2][256]; // first array size TBD
 

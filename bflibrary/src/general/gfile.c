@@ -28,7 +28,7 @@ int LbFileLengthRnc()
 // code at 0001:000964a0
 }
 
-int LbFileLoadAt()
+int LbFileLoadAt(const char *fname, void *buffer)
 {
 // code at 0001:0009656c
 }

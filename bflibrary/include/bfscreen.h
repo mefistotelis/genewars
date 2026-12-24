@@ -139,7 +139,7 @@ TbResult LbScreenSetup(TbScreenMode mode, TbScreenCoord width, TbScreenCoord hei
     unsigned char *palette, short buffers_count, TbBool wscreen_vid);
 
 int LbScreenIsModeAvailable();
-int LbScreenSetGraphicsWindow();
+int LbScreenSetGraphicsWindow(SLONG x, SLONG y, SLONG width, SLONG height);
 extern TbScreenModeInfo lbScreenModeInfo[];
 extern TbDisplayStruct lbDisplay;
 

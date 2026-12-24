@@ -96,7 +96,7 @@ extern short boundMaxX;
 extern short boundMaxY;
 extern short realX;
 extern short realY;
-extern int mouseDebug;
+extern UBYTE mouseDebug;
 extern char unsigned cyanTables[][256];
 extern char unsigned redTables[][256];
 extern char unsigned iceTables[][256];

@@ -20,6 +20,8 @@
 #ifndef BFLIBRARY_GGENTAB_H_
 #define BFLIBRARY_GGENTAB_H_
 
+#include "bftypes.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -28,7 +30,7 @@ int LbFadeTableGenerate();
 extern int fade_table;
 
 int LbGhostTableGenerate();
-extern int ghost_table;
+extern UBYTE ghost_table[];
 
 #ifdef __cplusplus
 };

@@ -29,7 +29,7 @@ int LbDataLoad()
 // code at 0001:00096248
 }
 
-int LbDataLoadAll()
+int LbDataLoadAll(TbLoadFiles *load_files)
 {
 // code at 0001:00096378
 }
@@ -39,7 +39,7 @@ int LbDataFree()
 // code at 0001:00096434
 }
 
-int LbDataFreeAll()
+int LbDataFreeAll(TbLoadFiles *load_files)
 {
 // code at 0001:00096468
 }

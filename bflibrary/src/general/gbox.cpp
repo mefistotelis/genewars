@@ -19,7 +19,7 @@
 /******************************************************************************/
 #include "bfbox.h"
 
-int LbDrawBox()
+int LbDrawBox(SLONG destX, SLONG destY, ULONG width, ULONG height, UBYTE colour)
 {
 // code at 0001:000a39d0
 }

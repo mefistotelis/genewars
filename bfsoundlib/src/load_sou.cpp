@@ -26,7 +26,7 @@ typedef struct SoundBankSizes SoundBankSizes;
 
 SoundBankSizes sound_bank_size_info;
 
-int LoadSounds()
+int LoadSounds(unsigned char bankId)
 {
 // code at 0001:000a3be0
 }

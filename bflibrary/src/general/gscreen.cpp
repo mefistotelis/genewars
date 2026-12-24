@@ -64,7 +64,7 @@ int LbScreenIsModeAvailable()
 // code at 0001:00093bf0
 }
 
-int LbScreenSetGraphicsWindow()
+int LbScreenSetGraphicsWindow(SLONG x, SLONG y, SLONG width, SLONG height)
 {
 // code at 0001:00093c30
 }

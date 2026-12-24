@@ -92,7 +92,7 @@ int CDAudioStatus()
 // code at 0001:000a6480
 }
 
-int SetCDVolume()
+int SetCDVolume(unsigned char volume)
 {
 // code at 0001:000a64a0
 }
