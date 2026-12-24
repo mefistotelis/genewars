@@ -46,7 +46,7 @@ extern short unsigned old_SB16_right_bass_volume;
 extern char unsigned sb16_mixer_set;
 
 int SetMusicMasterVolume();
-int SetSoundMasterVolume();
+int SetSoundMasterVolume(long volume);
 
 int SetupAudioOptionDefaults();
 

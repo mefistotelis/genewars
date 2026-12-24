@@ -55,7 +55,7 @@ extern int SB16_io;
 extern int UseMultiMediaExtensions;
 extern int SoundInstallChoice;
 
-int LoadSounds();
+int LoadSounds(unsigned char bankId);
 void format_sounds();
 int AllocateSoundBankMemory();
 void DeInitSoundBank();

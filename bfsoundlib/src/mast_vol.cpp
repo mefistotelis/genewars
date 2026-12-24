@@ -23,7 +23,7 @@ int SetMusicMasterVolume()
 // code at 0001:000a6700
 }
 
-int SetSoundMasterVolume()
+int SetSoundMasterVolume(long volume)
 {
 // code at 0001:000a6750
 }

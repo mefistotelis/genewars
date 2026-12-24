@@ -18,6 +18,7 @@
 /******************************************************************************/
 #include "bioeng.hpp"
 
+#include "bffile.h"
 #include "data.hpp"
 
 BioGame::BioGame()
@@ -36,7 +37,19 @@ BBOOL BioGame::Write(char *arg1, UBYTE arg2)
 
 BBOOL BioGame::ReadName(char *arg1, char *arg2)
 {
-// code at 0001:0008a455
+  // code at 0001:0008a455
+  TbFileHandle handle;
+  ULONG checksum;
+
+  handle = LbFileOpen(arg1, Lb_FILE_MODE_READ_ONLY);
+  if ( handle != -1 )
+  {
+    LbFileRead(handle, &checksum, sizeof(checksum)); // not verified in this version
+    LbFileRead(handle, arg2, sizeof(BioGame::saveName));
+    LbFileClose(handle);
+    return 1;
+  }
+  return 0;
 }
 
 BBOOL BioGame::Read(char *arg1, UBYTE arg2, SBYTE arg3, Player *arg4)

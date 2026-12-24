@@ -17,6 +17,7 @@
  */
 /******************************************************************************/
 #include "data.hpp"
+#include "misc.hpp"
 
 char unsigned * block_ptrs[160];
 
@@ -118,7 +119,7 @@ short realX;
 
 short realY;
 
-int mouseDebug;
+UBYTE mouseDebug;
 
 char unsigned cyanTables[2][256]; // first array size TBD
 
@@ -266,7 +267,19 @@ MyGadget ifcLab_gads[2]; // array size TBD
 
 MyAnimBank * tubespec_anb;
 
-MyGadget ifcOptions_gads[2]; // array size TBD
+MyGadget ifcOptions_gads[] = {
+    {0x03008, 169,129, 116, 15, OPTIONS_MUSIC_SLIDER, NULL, {{ 0,0}}, NULL, {251}, 0, 0},
+    {0x03008, 338,129, 116, 15, OPTIONS_SFX_SLIDER,   NULL, {{ 0,0}}, NULL, {252}, 0, 0},
+    {0x00008, 169,102, 117, 20, OPTIONS_MUSIC_TOGGLE, NULL, {{ 0,0}}, NULL, {253}, 0, 0},
+    {0x00008, 338,102, 117, 20, OPTIONS_SFX_TOGGLE,   NULL, {{ 0,0}}, NULL, {254}, 0, 0},
+    {0x10048, 145,209,   0,  0, OPTIONS_LOAD,         NULL, {{ 0,0}}, NULL, {213}, 0, 0},
+    {0x10048, 444,209,   0,  0, OPTIONS_SAVE,         NULL, {{ 0,0}}, NULL, {214}, 0, 0},
+    {0x00808, 232,197, 156, 96, OPTIONS_SLOTS,        NULL, {{ 0,0}}, NULL, {212}, 0, 0},
+    {0x10048, 243,329,   0,  0, OPTIONS_QUIT_TO_DOS,  NULL, {{20,0}}, NULL, {255}, 0, 0},
+    {0x10048, 350,329,   0,  0, OPTIONS_ABANDON,      NULL, {{20,0}}, NULL, {256}, 0, 0},
+    {0x10048, 288,391,   0,  0, OPTIONS_RESUME,       NULL, {{10,0}}, NULL, {215}, 0, 0},
+    {0},
+};
 
 MyGadget ifcLvS_gads[2]; // array size TBD
 

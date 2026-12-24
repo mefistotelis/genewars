@@ -39,9 +39,9 @@ typedef struct TbLoadFiles TbLoadFiles;
 
 int LbDataLoadSetModifyFilenameFunction();
 int LbDataLoad();
-int LbDataLoadAll();
+int LbDataLoadAll(TbLoadFiles *load_files);
 int LbDataFree();
-int LbDataFreeAll();
+int LbDataFreeAll(TbLoadFiles *load_files);
 
 #ifdef __cplusplus
 };

@@ -106,7 +106,7 @@ public:
     void SilenceAmbientSample();
     void ChangeAmbientVolume(UBYTE arg1);
     void Sound(Thing *tng1, SampleID arg2, UBYTE arg3, UBYTE arg4, UBYTE arg5, ULONG arg6);
-    void Sound(UBYTE arg1, SampleID arg2, UBYTE arg3, UBYTE arg4, UBYTE arg5, ULONG arg6, UBYTE arg7);
+    void Sound(UBYTE arg1, SampleID arg2, UBYTE arg3 = 2, UBYTE arg4 = 0, UBYTE arg5 = 127, ULONG arg6 = 100, UBYTE arg7 = 64);
     void Sound(Thing *tng1, char *arg2, BufferSubmitMode arg3, UBYTE arg4, UBYTE arg5, UBYTE arg6, ULONG arg7);
     void Sound(UBYTE arg1, char *arg2, BufferSubmitMode arg3, UBYTE arg4, UBYTE arg5, UBYTE arg6, ULONG arg7, UBYTE arg8);
     void ProcessSounds();

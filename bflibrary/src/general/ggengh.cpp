@@ -24,7 +24,7 @@ int LbGhostTableGenerate()
 // code at 0001:000a5e20
 }
 
-int ghost_table;
+UBYTE ghost_table[256 * 256];
 
 
 /******************************************************************************/

@@ -70,7 +70,7 @@ public:
 public:
     BioGame();
     BBOOL Write(char *arg1, UBYTE arg2 = 0);
-    BBOOL Read(char *arg1, UBYTE arg2, SBYTE arg3, Player *arg4);
+    BBOOL Read(char *arg1, UBYTE arg2 = 0, SBYTE arg3 = -1, Player *arg4 = 0);
     void ResetGameAndControl();
     void FreeAllAllocs();
     void RemoveTargetReferencesTo(Thing *tng1);
@@ -79,7 +79,7 @@ public:
     void CompareAllGames();
     void Compare(BioGame &game1);
     void CheckForVictory();
-    BBOOL ReadName(char *arg1, char *arg2);
+    static BBOOL ReadName(char *arg1, char *arg2);
     //BioGame(BioGame &game1); -- generate default copy constructor
     BioGame & operator =(BioGame &game1);
 };

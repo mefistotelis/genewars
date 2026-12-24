@@ -162,7 +162,7 @@ TbResult LbFileDelete(const char *filename);
 
 
 int LbFileLengthRnc();
-int LbFileLoadAt();
+int LbFileLoadAt(const char *fname, void *buffer);
 int LbFileSaveAt();
 int LbFileStringSearch();
 

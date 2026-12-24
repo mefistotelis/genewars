@@ -20,11 +20,13 @@
 #ifndef BFLIBRARY_GBOX_H_
 #define BFLIBRARY_GBOX_H_
 
+#include "bftypes.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-int LbDrawBox();
+int LbDrawBox(SLONG destX, SLONG destY, ULONG width, ULONG height, UBYTE colour);
 int LbDrawBoxCoords();
 
 int LbDrawBoxNoClip();

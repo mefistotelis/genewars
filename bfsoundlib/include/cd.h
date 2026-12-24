@@ -45,7 +45,7 @@ int StopCD();
 int NumCDTracks();
 int CDTrackInfo();
 int CDAudioStatus();
-int SetCDVolume();
+int SetCDVolume(unsigned char volume);
 int GetCDVolume();
 long unsigned ConvertCDTime( CDTime );
 CDTime ConvertDOSCDTime( long unsigned );
