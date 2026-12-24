@@ -17,6 +17,7 @@
  */
 /******************************************************************************/
 #include "data.hpp"
+#include "misc.hpp"
 
 char unsigned * block_ptrs[160];
 
